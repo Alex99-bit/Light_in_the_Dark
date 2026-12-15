@@ -526,16 +526,17 @@ namespace Polyperfect.Universal
         }
 
         #region "Enable / Disable Mesh Player"
-            void EnableMesh(){
-                playerMesh.enabled = true;
-                mainCameraPlayer.enabled = true;
-                audioCamPlayer.enabled = true;
+            // Público para poder activar la vista del jugador antes de desactivar una cámara cinemática
+            public void EnableMesh(){
+                if (playerMesh != null) playerMesh.enabled = true;
+                if (mainCameraPlayer != null) mainCameraPlayer.enabled = true;
+                if (audioCamPlayer != null) audioCamPlayer.enabled = true;
             }
 
             void DisableMesh(){
-                playerMesh.enabled = false;
-                mainCameraPlayer.enabled = false;
-                audioCamPlayer.enabled = false;
+                if (playerMesh != null) playerMesh.enabled = false;
+                if (mainCameraPlayer != null) mainCameraPlayer.enabled = false;
+                if (audioCamPlayer != null) audioCamPlayer.enabled = false;
             }
         #endregion;
 

@@ -25,9 +25,18 @@ public class SkipScene1 : MonoBehaviour
 
     public void Skip()
     {
+        // Activar la cámara y el audio del jugador antes de apagar las cámaras de la cinemática
+        Polyperfect.Universal.PlayerMovement playerMovement = player != null
+            ? player.GetComponentInChildren<Polyperfect.Universal.PlayerMovement>(true)
+            : FindFirstObjectByType<Polyperfect.Universal.PlayerMovement>();
+        if (playerMovement != null)
+        {
+            playerMovement.EnableMesh();
+        }
+
         GameManager.instance.ChangeGameState(GameState.InGame);
+        playerCinematic.SetActive(false);
         cam1.SetActive(false);
         cam2.SetActive(false);
-        playerCinematic.SetActive(false);
     }
 }

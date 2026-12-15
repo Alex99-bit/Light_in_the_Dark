@@ -45,7 +45,7 @@ public class BulletEvent : MonoBehaviour
         Rigidbody bulletRb = bullet.GetComponent<Rigidbody>();
 
         // Resetear la velocidad del proyectil
-        bulletRb.velocity = Vector3.zero;
+        bulletRb.linearVelocity = Vector3.zero;
         bulletRb.angularVelocity = Vector3.zero;
 
         // Aplicar una fuerza hacia adelante al proyectil
