@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Light in the Dark — Índice del proyecto</title>
+  <meta name="description" content="Índice técnico completo del proyecto Unity Light in the Dark para agentes y desarrolladores.">
+  <style>
+    :root {
+      --bg: #0f1419;
+      --panel: #161d26;
+      --panel-2: #1c2530;
+      --border: #2a3644;
+      --text: #e6edf3;
+      --muted: #9aa8b8;
+      --accent: #6cb6ff;
+      --accent-2: #7ee787;
+      --warn: #f2cc60;
+      --danger: #ff7b72;
+      --purple: #d2a8ff;
+      --radius: 10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.55;
+      font-size: 15px;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, pre, .path { font-family: var(--mono); }
+    code {
+      background: #0b1015;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 0.08em 0.35em;
+      font-size: 0.9em;
+      color: #cfe3ff;
+      overflow-wrap: anywhere;
+    }
+    pre {
+      background: #0b1015;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background: rgba(15, 20, 25, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    header.top h1 {
+      font-size: 1.05rem;
+      margin: 0;
+      letter-spacing: 0.2px;
+    }
+    header.top h1 span { color: var(--muted); font-weight: 500; }
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 320px;
+      max-width: 520px;
+    }
+    #search {
+      width: 100%;
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    #search:focus { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(108, 182, 255, 0.2); }
+    #search::placeholder { color: var(--muted); }
+    #search-count { color: var(--muted); font-size: 0.8rem; white-space: nowrap; }
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+    nav.sidebar {
+      position: sticky;
+      top: 58px;
+      align-self: start;
+      height: calc(100vh - 58px);
+      overflow-y: auto;
+      padding: 18px 12px 40px 18px;
+      border-right: 1px solid var(--border);
+      font-size: 0.88rem;
+    }
+    nav.sidebar h2 {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin: 18px 8px 6px;
+    }
+    nav.sidebar h2:first-child { margin-top: 0; }
+    nav.sidebar a {
+      display: block;
+      color: var(--text);
+      padding: 4px 8px;
+      border-radius: 6px;
+      line-height: 1.35;
+    }
+    nav.sidebar a:hover { background: var(--panel); text-decoration: none; color: var(--accent); }
+    nav.sidebar a.sub { padding-left: 18px; color: var(--muted); font-size: 0.82rem; }
+    main { padding: 26px 34px 90px; min-width: 0; }
+    section {
+      margin: 0 0 42px;
+      scroll-margin-top: 74px;
+    }
+    section > h2 {
+      font-size: 1.45rem;
+      margin: 0 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    h3 { font-size: 1.08rem; margin: 24px 0 10px; color: #d7e7ff; }
+    h4 { font-size: 0.95rem; margin: 18px 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+    p { margin: 8px 0; }
+    ul, ol { margin: 8px 0 8px 1.25rem; padding: 0; }
+    li { margin: 4px 0; }
+    .badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .badge strong { color: var(--text); font-weight: 600; }
+    .badge.ok { border-color: rgba(126, 231, 135, 0.35); color: var(--accent-2); }
+    .badge.warn { border-color: rgba(242, 204, 96, 0.4); color: var(--warn); }
+    .badge.danger { border-color: rgba(255, 123, 114, 0.4); color: var(--danger); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 1rem; }
+    .card p:last-child { margin-bottom: 0; }
+    .callout {
+      border-left: 3px solid var(--accent);
+      background: var(--panel);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 12px 16px;
+      margin: 14px 0;
+    }
+    .callout.warn { border-left-color: var(--warn); }
+    .callout.danger { border-left-color: var(--danger); }
+    .callout.ok { border-left-color: var(--accent-2); }
+    .callout strong.title { display: block; margin-bottom: 4px; }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin: 12px 0 18px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      background: var(--panel);
+    }
+    th {
+      text-align: left;
+      padding: 9px 12px;
+      background: var(--panel-2);
+      border-bottom: 1px solid var(--border);
+      color: #cfe3ff;
+      font-weight: 600;
+      white-space: nowrap;
+      position: sticky;
+      top: 0;
+    }
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid rgba(42, 54, 68, 0.65);
+      vertical-align: top;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(108, 182, 255, 0.045); }
+    td.path, .path { color: #9cd1ff; font-size: 0.82rem; overflow-wrap: anywhere; }
+    .muted { color: var(--muted); }
+    .tag {
+      display: inline-block;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      background: #0b1015;
+      margin: 1px 2px 1px 0;
+      white-space: nowrap;
+    }
+    details {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 16px;
+      margin: 12px 0;
+    }
+    details > summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: #cfe3ff;
+      outline: none;
+    }
+    details[open] > summary { margin-bottom: 10px; }
+    .flow {
+      background: #0b1015;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-family: var(--mono);
+      font-size: 0.82rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      white-space: pre;
+      color: #cfe3ff;
+    }
+    .hidden-by-search { display: none !important; }
+    mark { background: rgba(242, 204, 96, 0.35); color: #fff; border-radius: 3px; padding: 0 2px; }
+    footer {
+      color: var(--muted);
+      font-size: 0.8rem;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 30px;
+    }
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      nav.sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 10px 14px;
+      }
+      nav.sidebar h2 { width: 100%; margin: 8px 0 2px; }
+      nav.sidebar a { padding: 4px 8px; background: var(--panel); }
+      main { padding: 20px 16px 60px; }
+    }
+    @media print {
+      header.top, nav.sidebar, .search-wrap { display: none !important; }
+      .layout { display: block; }
+      body { background: #fff; color: #111; }
+      .card, details, table, pre, .flow, .callout { background: #fff; color: #111; border-color: #bbb; }
+      th { background: #eee; color: #111; }
+      a { color: #0645ad; }
+    }
+  </style>
+</head>
+<body>
+<header class="top">
+  <h1>Light in the Dark <span>· Índice del proyecto</span></h1>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Buscar script, escena, prefab, ajuste…" aria-label="Buscar en el índice">
+    <span id="search-count" aria-live="polite"></span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="sidebar" aria-label="Navegación del índice">
+    <h2>Visión general</h2>
+    <a href="#overview">Resumen</a>
+    <a href="#agent-guide">Guía para agentes</a>
+    <a href="#architecture">Arquitectura y flujos</a>
+    <a href="#scenes">Escenas</a>
+
+    <h2>Código</h2>
+    <a href="#scripts">Scripts propios</a>
+    <a class="sub" href="#scripts-core">Núcleo y jugador</a>
+    <a class="sub" href="#scripts-enemies-levels">Enemigos y niveles</a>
+    <a class="sub" href="#scripts-tutorial">Tutorial y cinemáticas</a>
+    <a href="#cinematics">Cinemáticas y eventos</a>
+
+    <h2>Contenido</h2>
+    <a href="#prefabs">Prefabs</a>
+    <a href="#assets">Materiales, audio y UI</a>
+    <a href="#animations">Animaciones</a>
+    <a href="#third-party">Assets de terceros</a>
+
+    <h2>Configuración</h2>
+    <a href="#settings">Render, build e input</a>
+    <a href="#tags-layers">Tags, capas e input</a>
+    <a href="#packages">Paquetes</a>
+    <a href="#known-issues">Notas y deuda técnica</a>
+    <a href="#inventory">Inventario de carpetas</a>
+    <a href="#metadata">Metadatos JSON</a>
+  </nav>
+
+  <main>
+    <section id="overview" data-search="resumen overview unity hdrp version proyecto">
+      <h2>Resumen del proyecto</h2>
+      <div class="badges">
+        <span class="badge">Unity <strong>6000.3.28f1</strong></span>
+        <span class="badge">HDRP <strong>17.3.0</strong></span>
+        <span class="badge">Escenas en build <strong>4</strong></span>
+        <span class="badge">Scripts propios <strong>35</strong></span>
+        <span class="badge">Input <strong>Manager antiguo</strong></span>
+        <span class="badge">Color <strong>Linear</strong></span>
+        <span class="badge ok">Compilación verificada en Unity 6</span>
+      </div>
+      <p><strong>Light in the Dark</strong> es un juego 3D en tercera persona con estética oscura, desarrollado en Unity con HDRP. Incluye un lobby con cinemática de inicio, un tutorial guiado con cinemática y tres tipos de enemigos, un nivel 1 con cinemática inicial y un nivel 2 con misión de eliminar enemigos y final de demo.</p>
+      <div class="grid">
+        <div class="card" data-search="motor unity hdrp version">
+          <h3>Motor y render</h3>
+          <p>Unity 6.3 LTS, HDRP 17.3.0, espacio de color Linear, 3 perfiles de calidad HDRP (High Fidelity, Balanced, Performant). Calidad activa: <strong>High Fidelity</strong>.</p>
+        </div>
+        <div class="card" data-search="entrada input manager teclado raton">
+          <h3>Entrada y UI</h3>
+          <p>Input Manager antiguo (<code>activeInputHandler: 0</code>), uGUI + TextMesh Pro 2.0.0, Cinemachine 2.10.7.</p>
+        </div>
+        <div class="card" data-search="plataforma windows standalone pc">
+          <h3>Plataforma</h3>
+          <p>Windows Standalone (PC). Build Settings contiene <code>Lobby</code>, <code>Level1</code>, <code>LvlTutorial</code> y <code>Level2</code>.</p>
+        </div>
+        <div class="card" data-search="idioma comentarios espanol">
+          <h3>Idioma</h3>
+          <p>Código y comentarios en español. Namespaces propios: <code>LD_GameManager</code>, <code>Polyperfect.Universal</code>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="agent-guide" data-search="agente agent guia leer primero quick start">
+      <h2>Guía rápida para agentes</h2>
+      <div class="callout ok">
+        <strong class="title">Orden recomendado de lectura</strong>
+        <ol>
+          <li><a href="#architecture">Arquitectura y flujos</a>: entender estados, escenas y transiciones.</li>
+          <li><a href="#scripts-core">Scripts núcleo</a>: <code>GameManager.cs</code> y <code>PlayerMovement.cs</code> concentran casi toda la lógica.</li>
+          <li><a href="#cinematics">Cinemáticas y eventos</a>: los cambios de escena/cámara dependen de Animation Events.</li>
+          <li><a href="#known-issues">Notas y deuda técnica</a>: limitaciones conocidas antes de modificar algo.</li>
+        </ol>
+      </div>
+      <h3>Reglas e invariantes importantes</h3>
+      <ul>
+        <li><strong>GameManager es singleton persistente</strong> (<code>DontDestroyOnLoad</code>). Los estados del juego se controlan con <code>GameManager.instance.ChangeGameState(...)</code>.</li>
+        <li><strong>Durante <code>GameState.cinematic</code></strong>, <code>PlayerMovement.Update()</code> desactiva malla, cámara principal y <code>AudioListener</code> del jugador mediante <code>DisableMesh()</code>.</li>
+        <li><strong>Regla de cambio de cámara:</strong> al terminar o saltar una cinemática se llama primero a <code>playerMovement.EnableMesh()</code> y después se desactiva la cámara cinemática. Esto evita el frame con “No cameras rendering”.</li>
+        <li><strong>Las balas usan pooling</strong> en <code>GameManager</code> (<code>GetPlayerBullet()</code>, <code>GetEnemyBullet()</code>); no se instancian balas nuevas salvo que el pool se agote.</li>
+        <li><strong>Física en Unity 6:</strong> usar <code>Rigidbody.linearVelocity</code>, no <code>.velocity</code>.</li>
+        <li><strong>Los scripts de <code>Assets/Project/Animations/.../*.cs</code></strong> se invocan desde Animation Events (métodos públicos como <code>Cn2</code>, <code>FinishScene</code>, <code>StartEvent_Game</code>, <code>CN1End</code>).</li>
+      </ul>
+    </section>
+
+    <section id="architecture" data-search="arquitectura flujo escenas game manager estados pooling">
+      <h2>Arquitectura y flujos</h2>
+
+      <h3>Estados del juego (<code>LD_GameManager.GameState</code>)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Estado</th><th>Efectos principales en <code>ChangeGameState</code></th></tr></thead>
+          <tbody>
+            <tr><td><code>MainMenu</code></td><td>Cursor visible; oculta pausa/muerte; <code>cinematicOn = false</code>; <code>Time.timeScale = 1</code>.</td></tr>
+            <tr><td><code>InGame</code></td><td>Cursor bloqueado/oculto; oculta pausa/muerte; <code>Time.timeScale = 1</code>; el jugador activa su malla/cámara/audio en <code>Update</code>.</td></tr>
+            <tr><td><code>cinematic</code></td><td>Cursor oculto; <code>cinematicOn = true</code>; oculta pausa/muerte; <code>Time.timeScale = 1</code>; jugador desactiva su vista y ejecuta <code>Walk()</code>.</td></tr>
+            <tr><td><code>cinematicPause</code></td><td>Cursor visible; muestra panel pausa; <code>Time.timeScale = 0</code>.</td></tr>
+            <tr><td><code>Pause</code></td><td>Cursor visible; muestra panel pausa; oculta settings/muerte; <code>Time.timeScale = 0</code>.</td></tr>
+            <tr><td><code>Settings</code></td><td>Muestra panel settings; oculta pausa/muerte.</td></tr>
+            <tr><td><code>GameOver</code></td><td>Cursor visible; muestra panel muerte; <code>Time.timeScale = 0.3</code>.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Flujo de escenas y cinemáticas</h3>
+      <div class="flow">Lobby
+ └─ StartGameManager.StartGame() → ChangeGameState(cinematic) + Animator.SetTrigger("StartGame")
+     └─ StartGame.anim → Animation Event: StartEvent_Game
+         └─ StartGameEvent.StartEvent_Game() → GameManager.LoadScene("Level1")
+
+Level1
+ └─ CamCinematic.Start() → ChangeGameState(cinematic)
+     └─ CN1.anim → Animation Event: Cn2 → CamCinematic.Cn2()
+         ├─ Activa GameObject CN2 (cámara 2)
+         └─ Desactiva CameraCinematica (cámara 1)
+             └─ CN2.anim → Animation Event: FinishScene → CamCin2.FinishScene()
+                 ├─ playerMovement.EnableMesh()         (cámara/audio/malla del jugador ON)
+                 ├─ ChangeGameState(InGame)
+                 ├─ playerNPC.SetActive(false)
+                 └─ CN2.SetActive(false)                (cámara cinemática OFF)
+ └─ Botón Skip → SkipScene1.Skip() → EnableMesh() → InGame → apaga cámara(s) y PNJ cinemático
+
+LvlTutorial
+ └─ StartSceneTutorial.Start() → ChangeGameState(cinematic)
+     ├─ CN1Event.Start(): activa cam1CN1, apaga cam2CN1..cam4CN1
+     ├─ CN1Event.Cam2()/Cam3()/Cam4(): activan la siguiente cámara antes de apagar la anterior
+     ├─ Cinematic1CamHouseDevil.anim → Animation Event: TutorialStart
+     │    └─ StartSceneTutorial.TutorialStart() → LoadScene("LvlTutorial")
+     ├─ CN1EndEvent.CN1End(): EnableMesh() → InGame → apaga cam4
+     └─ SkipCinematicTutorial.Skip(): EnableMesh() → InGame → apaga objectsToDisable + playerCinematic
+ └─ MissionsTutorial: al quedar 0 enemigos espera waitTime y carga "Level2"
+
+Level2
+ └─ MissionsManager: eliminateAllEnemies → al llegar a 0 enemigos + waitTime → endDemo
+     └─ PlayerMovement.ComportamientoNiveles_Update(): cameraAnimator.SetTrigger("EndGame")
+     └─ TheEnd.EndDemo() → ChangeGameState(MainMenu) + LoadScene("Lobby")</div>
+
+      <h3>Pooling de balas</h3>
+      <ul>
+        <li><strong>Jugador:</strong> <code>poolSizePlayer</code> (por defecto 15 si es 0). Pool creado en <code>GameManager.Start()</code>.</li>
+        <li><strong>Enemigos:</strong> <code>poolSizeEnemy</code> (por defecto 50 si es 0). Pool creado en <code>GameManager.Start()</code>.</li>
+        <li><code>BulletEvent</code> (jugador) y <code>EnemyTipe1</code> (enemigos) piden una bala al pool, la posicionan, la activan, resetean velocidad con <code>linearVelocity</code>/<code>angularVelocity</code> y aplican fuerza con <code>AddForce(..., ForceMode.Impulse)</code>.</li>
+        <li>Las balas se desactivan pasados 5 segundos mediante corrutinas almacenadas en un diccionario por script emisor.</li>
+      </ul>
+    </section>
+
+    <section id="scenes" data-search="escenas scenes lobby level1 level2 lvltutorial gametest outdoorsscene build settings">
+      <h2>Escenas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Escena</th><th>Build idx</th><th>Ruta</th><th>Rol y notas</th></tr>
+          </thead>
+          <tbody>
+            <tr data-search="lobby menu principal cinematica inicio">
+              <td><strong>Lobby</strong></td>
+              <td>0</td>
+              <td class="path">Assets/Project/Scenes/Lobby.unity</td>
+              <td>Menú principal. Contiene <code>StartGameManager</code> y la animación <code>StartGame</code>. Cámaras con <code>HDAdditionalCameraData</code>. Tiene <code>LightingData.asset</code> real y <code>OcclusionCullingData.asset</code>.</td>
+            </tr>
+            <tr data-search="level1 nivel 1 cinematica camcinematic cn2 skipscene1">
+              <td><strong>Level1</strong></td>
+              <td>1</td>
+              <td class="path">Assets/Project/Scenes/Level1.unity</td>
+              <td>Nivel 1. Cinemática inicial: <code>CameraCinematica</code> (<code>CamCinematic</code>) → <code>CN2</code> (<code>CamCin2</code>) con <code>CN1.anim</code>/<code>CN2.anim</code>; botón <code>SkipScene1</code>. El prefab <code>Player</code> está colocado en escena. Tiene <code>LightingData.asset</code> y <code>OcclusionCullingData.asset</code> reales.</td>
+            </tr>
+            <tr data-search="lvltutorial tutorial cinematica cn1 spawnplayer">
+              <td><strong>LvlTutorial</strong></td>
+              <td>2</td>
+              <td class="path">Assets/Project/Scenes/LvlTutorial.unity</td>
+              <td>Tutorial. <code>SpawnPlayer</code> instancia el prefab <code>Player</code> al iniciar. Cinemática con <code>CN1Event</code>, <code>CN1EndEvent</code> y <code>SkipCinematicTutorial</code>; cámaras <code>CN1_1..CN1_4</code>. Tiene <code>NavMesh-Plane.asset</code>, <code>Sky and Fog Settings.asset</code> y perfil de post-procesado antiguo sin usar en <code>LvlTutorial_Profiles/</code>. No tiene <code>LightingData.asset</code> propio.</td>
+            </tr>
+            <tr data-search="level2 nivel 2 misiones missionsmanager enddemo">
+              <td><strong>Level2</strong></td>
+              <td>3</td>
+              <td class="path">Assets/Project/Scenes/Level2.unity</td>
+              <td>Nivel 2. <code>MissionsManager</code> (eliminar todos los enemigos y fin de demo). Tiene <code>LightingData.asset</code>, <code>NavMesh.asset</code>, <code>OcclusionCullingData.asset</code> y <code>Sky and Fog Settings.asset</code>.</td>
+            </tr>
+            <tr data-search="gametest test fuera build">
+              <td><strong>GameTest</strong></td>
+              <td>— (no build)</td>
+              <td class="path">Assets/Project/Scenes/GameTest.unity</td>
+              <td>Escena de pruebas. Referencia 3 scripts eliminados y su <code>LightingData.asset</code> es un puntero LFS. No afecta al juego.</td>
+            </tr>
+            <tr data-search="outdoorsscene plantilla hdrp deshabilitada">
+              <td><strong>OutdoorsScene</strong></td>
+              <td>— (deshabilitada)</td>
+              <td class="path">Assets/OutdoorsScene.unity</td>
+              <td>Escena de plantilla HDRP; deshabilitada en Build Settings. Su <code>LightingData.asset</code> es un puntero LFS.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Build Settings completo: <code>ProjectSettings/EditorBuildSettings.asset</code>.</p>
+    </section>
+
+    <section id="scripts" data-search="scripts codigo c# scripts propios">
+      <h2>Scripts propios</h2>
+      <p>35 scripts C# propios en <code>Assets/Project/Scripts</code> y <code>Assets/Project/Animations</code>. Todos compilan en Unity 6.</p>
+
+      <h3 id="scripts-core">Núcleo y jugador</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Script</th><th>Namespace / tipo</th><th>Responsabilidad</th><th>API / eventos clave</th></tr></thead>
+          <tbody>
+            <tr data-search="gamemanager singleton pooling estados pausa cursor">
+              <td class="path">Assets/Project/Scripts/GameManager.cs</td>
+              <td><code>LD_GameManager</code><br><code>GameManager</code>, <code>GameState</code></td>
+              <td>Singleton persistente (<code>DontDestroyOnLoad</code>). Maneja estados, pausa, cursor, paneles, cambio de escena y pooling de balas.</td>
+              <td><code>ChangeGameState</code>, <code>LoadScene</code>, <code>GetCurrentScene</code>, <code>ExitGame</code>, <code>ContinueGame</code>, <code>GoToMainMenu</code>, <code>Settings</code>, <code>DeadScreen</code>, <code>ResetLevel</code>, <code>GetPlayerBullet</code>, <code>GetEnemyBullet</code></td>
+            </tr>
+            <tr data-search="playermovement movimiento jugador camara vida escudo salto">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/PlayerMovement.cs</td>
+              <td><code>Polyperfect.Universal</code><br><code>PlayerMovement</code></td>
+              <td>Movimiento con <code>CharacterController</code>, salto, correr, vida/recarga, daño, disparo, escudo, camera bob, animaciones y cámara/audio del jugador. Reglas específicas por nivel.</td>
+              <td><code>SetPuedeCaminarTrue</code>, <code>SetPuedeCaminarFalse</code>, <code>EnableMesh</code>; campos: <code>mainCameraPlayer</code>, <code>audioCamPlayer</code>, <code>playerMesh</code>, <code>ballLight</code>, <code>ballSoul</code>, <code>cameraAnimator</code>, <code>animator</code>, <code>controller</code>, <code>vidaMax</code>, <code>vida</code></td>
+            </tr>
+            <tr data-search="bulletevent disparo jugador event animacion">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/BulletEvent.cs</td>
+              <td><code>BulletEvent</code></td>
+              <td>Disparo del jugador usando el pool de <code>GameManager</code>; asigna posición/rotación y aplica impulso a la bala.</td>
+              <td>Evento de animación <code>ShootingLightEvent()</code>; campos <code>bulletForce</code>, <code>firePoint</code>, <code>cameraTransform</code></td>
+            </tr>
+            <tr data-search="bulletplayer bala desactivar">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/BulletPlayer.cs</td>
+              <td><code>BulletPlayer</code></td>
+              <td>Desactiva la bala del jugador al colisionar.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="collidersswitchingballlight collider esfera malla">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/CollidersSwitchingBallLight.cs</td>
+              <td><code>CollidersSwitchingBallLight</code></td>
+              <td>Alterna colliders (esfera/malla) de la luz del jugador.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="mouselook raton camara">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/MouseLook.cs</td>
+              <td><code>Polyperfect.Universal</code><br><code>MouseLook</code></td>
+              <td>Rotación de cámara/cuerpo con ratón cuando el estado es <code>InGame</code>.</td>
+              <td>Campos <code>mouseSensitivity</code>, <code>playerBody</code>, <code>yMaximum</code>, <code>yMinimum</code></td>
+            </tr>
+            <tr data-search="moverobjetoconcamara agarrar objetos raton raycast">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/MoverObjetoConCamara.cs</td>
+              <td><code>MoverObjetoConCamara</code></td>
+              <td>Agarrar/mover objetos con el botón derecho y rueda del ratón; usa raycast desde la cámara.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="spawnplayer instanciar prefab player">
+              <td class="path">Assets/Project/Scripts/PlayerScripts/SpawnPlayer.cs</td>
+              <td><code>SpawnPlayer</code></td>
+              <td>Instancia <code>playerPrefab</code> en la posición del objeto al iniciar (usado en <code>LvlTutorial</code>).</td>
+              <td>Campo <code>playerPrefab</code></td>
+            </tr>
+            <tr data-search="destroyobjectstrigger trigger destruir">
+              <td class="path">Assets/Project/Scripts/DestroyObjetsTrigger.cs</td>
+              <td><code>DestroyObjetsTrigger</code></td>
+              <td>Destruye el objeto que entra en el trigger con un retardo de 0.1 s.</td>
+              <td>—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="scripts-enemies-levels">Enemigos, escenas y niveles</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Script</th><th>Tipo</th><th>Responsabilidad</th><th>API / eventos clave</th></tr></thead>
+          <tbody>
+            <tr data-search="enemytipe1 enemigo navmesh ia patrulla disparo">
+              <td class="path">Assets/Project/Scripts/EnemyScripts/EnemyTipe1.cs</td>
+              <td><code>EnemyTipe1</code></td>
+              <td>IA con <code>NavMeshAgent</code>: patrulla, visión, ataque, disparo con pool enemigo, vida y cambio de color al recibir daño.</td>
+              <td><code>CambiarColor(Color)</code>; campos <code>vidaMax</code>, <code>visionRange</code>, <code>attackRange</code>, <code>fireRate</code>, <code>patrolRandomly</code></td>
+            </tr>
+            <tr data-search="bulletenemy bala enemiga">
+              <td class="path">Assets/Project/Scripts/EnemyScripts/BulletEnemy.cs</td>
+              <td><code>BulletEnemy</code></td>
+              <td>Desactiva la bala enemiga al colisionar.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="spawnerenemies spawner enemigos intervalo">
+              <td class="path">Assets/Project/Scripts/EnemyScripts/SpawnerEnemies.cs</td>
+              <td><code>SpawnerEnemies</code></td>
+              <td>Instancia enemigos aleatorios de una lista por intervalo; puede repetirse o ejecutarse una vez.</td>
+              <td>Campos <code>enemyPrefabs</code>, <code>repeating</code>, <code>interval</code>, <code>spawnCount</code></td>
+            </tr>
+            <tr data-search="escena1 escena2 getglobalscene startscene1">
+              <td class="path">Assets/Project/Scripts/Escenas/Escena1.cs</td>
+              <td><code>Escena1</code></td>
+              <td>Log de la escena actual (carga comentada).</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="escena2">
+              <td class="path">Assets/Project/Scripts/Escenas/Escena2.cs</td>
+              <td><code>Escena2</code></td>
+              <td>Log de la escena actual.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="getglobalscene escena actual">
+              <td class="path">Assets/Project/Scripts/Escenas/GetGlobalScene.cs</td>
+              <td><code>GetGlobalScene</code></td>
+              <td>Registra el nombre de la escena activa en <code>GameManager</code>.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="startscene1">
+              <td class="path">Assets/Project/Scripts/Escenas/StartScene1.cs</td>
+              <td><code>StartScene1</code></td>
+              <td>Script vacío / marcador.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="startscene2 trigger camara">
+              <td class="path">Assets/Project/Scripts/Escenas/StartScene2.cs</td>
+              <td><code>StartScene2</code></td>
+              <td>Al entrar el jugador en un trigger activa <code>playerCM1</code> y <code>cameraHouseDevil</code>.</td>
+              <td>Campos <code>cameraHouseDevil</code>, <code>playerCM1</code></td>
+            </tr>
+            <tr data-search="startscenetutorial tutorial carga">
+              <td class="path">Assets/Project/Scripts/Escenas/StartSceneTutorial.cs</td>
+              <td><code>StartSceneTutorial</code></td>
+              <td>Pone estado <code>cinematic</code> al inicio; <code>TutorialStart()</code> carga <code>LvlTutorial</code>.</td>
+              <td><code>TutorialStart</code></td>
+            </tr>
+            <tr data-search="startgamemanager lobby cinematica">
+              <td class="path">Assets/Project/Scripts/ScriptsLobby/StartGameManager.cs</td>
+              <td><code>StartGameManager</code></td>
+              <td>Inicia cinemática del lobby con <code>ChangeGameState(cinematic)</code> y <code>cameraStartGame.SetTrigger("StartGame")</code>.</td>
+              <td><code>StartGame</code></td>
+            </tr>
+            <tr data-search="opendoorpark puerta parque level1">
+              <td class="path">Assets/Project/Scripts/ScriptsLvl1/OpenDoorPark.cs</td>
+              <td><code>OpenDoorPark</code></td>
+              <td>Abre la puerta del parque al entrar el jugador en el trigger.</td>
+              <td>—</td>
+            </tr>
+            <tr data-search="openfencepark valla parque level1">
+              <td class="path">Assets/Project/Scripts/ScriptsLvl1/OpenFencePark.cs</td>
+              <td><code>OpenFencePark</code></td>
+              <td>Intercambia vallas cerradas/abiertas y dispara triggers <code>Close</code> en dos animadores.</td>
+              <td>Campos <code>fencePark1</code>, <code>fencePark2</code>, <code>fencePark1Open</code>, <code>fencePark2Open</code>, <code>fenceManor1</code>, <code>fenceManor2</code></td>
+            </tr>
+            <tr data-search="missionsmanager level2 misiones enemigos enddemo">
+              <td class="path">Assets/Project/Scripts/ScriptsLvl2/MissionsManager.cs</td>
+              <td><code>MissionsManager</code>, <code>MissionList</code></td>
+              <td>Singleton de misiones de <code>Level2</code>. Misión 1: eliminar todos los enemigos; al completarla pasa a <code>endDemo</code> y muestra panel final.</td>
+              <td>Enum <code>MissionList</code>: <code>eliminateAllEnemies</code>, <code>noCurrentMission</code>, <code>endDemo</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 id="scripts-tutorial">Tutorial y cinemáticas</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Script</th><th>Tipo</th><th>Responsabilidad</th><th>API / eventos clave</th></tr></thead>
+          <tbody>
+            <tr data-search="cn1event tutorial camaras cinematica">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/CN1Event.cs</td>
+              <td><code>CN1Event</code></td>
+              <td>Inicia cinemática del tutorial y administra <code>cam1CN1</code>–<code>cam4CN1</code>. Cada cambio activa la cámara siguiente antes de apagar la anterior.</td>
+              <td><code>CN1EventBallLight</code>, <code>Cam2</code>, <code>Cam3</code>, <code>Cam4</code>, <code>SetOfAllCams</code></td>
+            </tr>
+            <tr data-search="cn1endevent tutorial fin camara">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/CN1EndEvent.cs</td>
+              <td><code>CN1EndEvent</code></td>
+              <td>Fin de cinemática del tutorial: apaga <code>ballCN1</code>/<code>playerCN1</code>, activa la vista del jugador con <code>EnableMesh()</code>, pasa a <code>InGame</code> y apaga <code>cam4</code>.</td>
+              <td><code>CN1End</code></td>
+            </tr>
+            <tr data-search="interruptor1 escaleras plataforma">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/Interruptor1.cs</td>
+              <td><code>Interruptor1</code></td>
+              <td>Mueve las escaleras hacia <code>targetHeight</code> al colisionar con una plataforma; controla gravedad de las escaleras.</td>
+              <td>Campos <code>stairs</code>, <code>targetHeight</code>, <code>moveSpeed</code></td>
+            </tr>
+            <tr data-search="missionstutorial enemigos level2">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/MissionsTutorial.cs</td>
+              <td><code>MissionsTutorial</code></td>
+              <td>Cuenta enemigos con tag <code>Enemy</code>; al quedar 0 espera <code>waitTime</code> y carga <code>Level2</code>.</td>
+              <td>Campos <code>waitTime</code>, <code>currentTime</code></td>
+            </tr>
+            <tr data-search="triggerspawnenemies tutorial spawn paneles">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/TriggerSpawnEnemies.cs</td>
+              <td><code>TriggerSpawnEnemies</code></td>
+              <td>Al entrar el jugador activa spawner, misión y paneles de escudo/disparo con <code>Time.timeScale = 0.3</code> y temporizadores.</td>
+              <td>Campos <code>spawnerEnemies</code>, <code>mission</code>, <code>timeMax</code></td>
+            </tr>
+            <tr data-search="tutorialdragdrop panel drag drop">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/TutorialDragDrop.cs</td>
+              <td><code>TutorialDragDrop</code></td>
+              <td>Muestra panel drag &amp; drop una sola vez y controla <code>Time.timeScale</code>.</td>
+              <td>Campos <code>timeMax</code>, <code>currentTime</code></td>
+            </tr>
+            <tr data-search="tutorialmanager paneles singleton">
+              <td class="path">Assets/Project/Scripts/ScriptsTutorial/TutorialManager.cs</td>
+              <td><code>TutorialManager</code></td>
+              <td>Singleton persistente de paneles del tutorial.</td>
+              <td><code>ShowDragDrop</code>, <code>ShowDisparo</code>, <code>ShowShield</code></td>
+            </tr>
+            <tr data-search="camcinematic cn2 level1 camara">
+              <td class="path">Assets/Project/Animations/Cinematicas/Escena 1/CamCinematic.cs</td>
+              <td><code>CamCinematic</code></td>
+              <td>Inicia estado <code>cinematic</code>; <code>Cn2()</code> activa <code>camera2</code> y luego desactiva <code>cameraThis</code> (evento del clip <code>CN1.anim</code>).</td>
+              <td><code>Cn2</code>; campos <code>camera2</code>, <code>cameraThis</code></td>
+            </tr>
+            <tr data-search="camcin2 finishscene level1">
+              <td class="path">Assets/Project/Animations/Cinematicas/Escena 1/CamCin2.cs</td>
+              <td><code>CamCin2</code></td>
+              <td>Fin de cinemática de <code>Level1</code> (evento del clip <code>CN2.anim</code>): activa vista del jugador, pasa a <code>InGame</code>, apaga PNJ y cámara <code>CN2</code>.</td>
+              <td><code>FinishScene</code>; campos <code>playerNPC</code>, <code>thisGameObject</code></td>
+            </tr>
+            <tr data-search="skipscene1 saltar cinematica level1">
+              <td class="path">Assets/Project/Animations/Cinematicas/Escena 1/SkipScene1.cs</td>
+              <td><code>SkipScene1</code></td>
+              <td>Botón de saltar cinemática de <code>Level1</code>; activa cámara/audio del jugador antes de apagar <code>cam1</code>, <code>cam2</code> y <code>playerCinematic</code>.</td>
+              <td><code>Skip</code>; campos <code>cam1</code>, <code>cam2</code>, <code>playerCinematic</code>, <code>player</code>, <code>btnSkip</code></td>
+            </tr>
+            <tr data-search="skipcinematictutorial saltar tutorial">
+              <td class="path">Assets/Project/Animations/Cinematicas/Escena Tutorial/SkipCinematicTutorial.cs</td>
+              <td><code>SkipCinematicTutorial</code></td>
+              <td>Saltar cinemática del tutorial con el mismo orden seguro: activa vista del jugador y luego apaga <code>objectsToDisable</code> y <code>playerCinematic</code>.</td>
+              <td><code>Skip</code>; campos <code>objectsToDisable</code>, <code>playerCinematic</code>, <code>btnSkip</code></td>
+            </tr>
+            <tr data-search="startgameevent lobby loadscene level1">
+              <td class="path">Assets/Project/Animations/Cinematicas/Lobby/StartGameEvent.cs</td>
+              <td><code>StartGameEvent</code></td>
+              <td>Evento de animación del lobby que carga <code>Level1</code>.</td>
+              <td><code>StartEvent_Game</code></td>
+            </tr>
+            <tr data-search="theend fin demo lobby">
+              <td class="path">Assets/Project/Animations/UI/Thanks for playing/TheEnd.cs</td>
+              <td><code>TheEnd</code></td>
+              <td>Fin de demo: cambia a <code>MainMenu</code> y carga <code>Lobby</code>.</td>
+              <td><code>EndDemo</code></td>
+            </tr>
+            <tr data-search="textglow tmp glow">
+              <td class="path">Assets/Project/Fonts/ArefRuqaaInk/TextGlow.cs</td>
+              <td><code>TextGlow</code></td>
+              <td>Aplica <code>_GlowColor</code> y <code>_GlowPower</code> a un <code>TextMeshProUGUI</code> y activa <code>GLOW_ON</code>.</td>
+              <td>Campos <code>glowIntensity</code>, <code>glowColor</code></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="cinematics" data-search="cinematicas animaciones eventos animation events camaras">
+      <h2>Cinemáticas y eventos de animación</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Clip / animación</th><th>Evento</th><th>Script / método</th><th>Efecto</th></tr></thead>
+          <tbody>
+            <tr data-search="startgame lobby">
+              <td class="path">Animations/Cinematicas/Lobby/StartGame.anim</td>
+              <td><code>StartEvent_Game</code></td>
+              <td><code>StartGameEvent.StartEvent_Game()</code></td>
+              <td>Carga la escena <code>Level1</code>.</td>
+            </tr>
+            <tr data-search="cn1 level1 camara 1 2">
+              <td class="path">Animations/Cinematicas/Escena 1/CN1.anim</td>
+              <td><code>Cn2</code></td>
+              <td><code>CamCinematic.Cn2()</code></td>
+              <td>Activa <code>CN2</code> (cámara 2) y desactiva <code>CameraCinematica</code> (cámara 1).</td>
+            </tr>
+            <tr data-search="cn2 level1 finishscene">
+              <td class="path">Animations/Cinematicas/Escena 1/CN2.anim</td>
+              <td><code>FinishScene</code></td>
+              <td><code>CamCin2.FinishScene()</code></td>
+              <td>Activa vista del jugador, pasa a <code>InGame</code>, apaga PNJ y cámara cinemática.</td>
+            </tr>
+            <tr data-search="cinematic1camhousedevil tutorial">
+              <td class="path">Animations/Cinematicas/Escena 1/Cinematic1CamHouseDevil.anim</td>
+              <td><code>TutorialStart</code></td>
+              <td><code>StartSceneTutorial.TutorialStart()</code></td>
+              <td>Carga <code>LvlTutorial</code>.</td>
+            </tr>
+            <tr data-search="cn1 tutorial camaras">
+              <td colspan="2"><code>CN1Event.Cam2()</code>, <code>Cam3()</code>, <code>Cam4()</code></td>
+              <td><code>CN1Event</code></td>
+              <td>Cambian entre <code>cam1CN1</code>–<code>cam4CN1</code> activando la siguiente antes de apagar la anterior.</td>
+            </tr>
+            <tr data-search="cn1endevent tutorial">
+              <td colspan="2"><code>CN1EndEvent.CN1End()</code></td>
+              <td><code>CN1EndEvent</code></td>
+              <td>Fin de cinemática del tutorial; activa vista del jugador y apaga <code>cam4</code>.</td>
+            </tr>
+            <tr data-search="theend demo">
+              <td colspan="2"><code>TheEnd.EndDemo()</code></td>
+              <td><code>TheEnd</code></td>
+              <td>Vuelve al <code>Lobby</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout warn">
+        <strong class="title">Regla de cámaras (corregida)</strong>
+        En <code>CamCin2.FinishScene()</code>, <code>SkipScene1.Skip()</code>, <code>CN1EndEvent.CN1End()</code> y <code>SkipCinematicTutorial.Skip()</code> se llama a <code>playerMovement.EnableMesh()</code> <strong>antes</strong> de desactivar las cámaras cinemáticas, evitando el mensaje “No cameras rendering” / frame en negro.
+      </div>
+    </section>
+
+    <section id="prefabs" data-search="prefabs enemies player mapa ui post processing">
+      <h2>Prefabs</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Prefabs</th><th>Uso probable</th></tr></thead>
+          <tbody>
+            <tr data-search="enemies enemy1 enemy2 enemy3 souls bulletdark">
+              <td class="path">Assets/Project/Prefabs/Enemies/</td>
+              <td><code>BulletDark.prefab</code>, <code>Enemy1.prefab</code>, <code>Enemy2.prefab</code>, <code>Enemy3.prefab</code>, <code>Souls.prefab</code></td>
+              <td>Enemigos y proyectil enemigo (<code>DarkSoul</code>).</td>
+            </tr>
+            <tr data-search="mapa 1 walls roads fake walls">
+              <td class="path">Assets/Project/Prefabs/Mapa 1/</td>
+              <td><code>F A K E    W A L L S.prefab</code>, <code>R O A D S.prefab</code>, <code>W A L L S.prefab</code></td>
+              <td>Piezas/estructuras del mapa.</td>
+            </tr>
+            <tr data-search="player bulletlight player prefab rigibody charactercontroller">
+              <td class="path">Assets/Project/Prefabs/Player/</td>
+              <td><code>Player.prefab</code>, <code>BulletLight.prefab</code></td>
+              <td>Jugador (incluye <code>PlayerMovement</code>, cámara, audio, malla) y proyectil de luz del jugador.</td>
+            </tr>
+            <tr data-search="post processing volumes bloom lens flare">
+              <td class="path">Assets/Project/Prefabs/Post Processing Volumes/</td>
+              <td><code>POST PROCESSING.prefab</code>, <code>POST PROCESSING Profile.asset</code>, <code>POST PROCESSING Profile 1.asset</code>, <code>Tutorial.asset</code>, <code>Lens Flare (SRP).asset</code></td>
+              <td>Volúmenes y perfiles HDRP de post-procesado (Bloom, Depth of Field, Vignette, Motion Blur, SSAO, Film Grain, Chromatic Aberration…).</td>
+            </tr>
+            <tr data-search="ui dead panel pause settings">
+              <td class="path">Assets/Project/Prefabs/UI/</td>
+              <td><code>Dead Panel.prefab</code>, <code>Pause.prefab</code>, <code>Settings.prefab</code></td>
+              <td>Paneles UI de muerte, pausa y ajustes.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="assets" data-search="materiales audio musica fontes ui logos textmesh pro">
+      <h2>Materiales, audio, fuentes y UI</h2>
+      <div class="grid">
+        <div class="card" data-search="materiales bases darkportals particles platforms tutorial">
+          <h3>Materiales (<code>Assets/Project/Materials/</code>)</h3>
+          <ul>
+            <li><code>Bases.mat</code> — HDRP/Lit</li>
+            <li><code>DarkPortals.mat</code> — HDRP/Lit</li>
+            <li><code>Platforms.mat</code> — HDRP/Lit</li>
+            <li><code>Tutorial.mat</code> — HDRP/Lit</li>
+            <li><code>Particles Light.mat</code> — shader Built-in <strong>no referenciado</strong> (no compatible con HDRP)</li>
+            <li><code>Player.physicMaterial</code>, <code>BulletLight.physicMaterial</code></li>
+          </ul>
+        </div>
+        <div class="card" data-search="musica audio wav sons of fear">
+          <h3>Audio (<code>Assets/Project/Musica/</code>)</h3>
+          <ul>
+            <li><code>LD_1.wav</code></li>
+            <li><code>LD_4.wav</code></li>
+            <li><code>Sons of fear.wav</code></li>
+            <li><code>Sons_of_fear.wav</code></li>
+            <li><code>Light in the dark_LE_auto_custom.jpg</code></li>
+          </ul>
+        </div>
+        <div class="card" data-search="fuentes fonts aref ruqaa lora tmp">
+          <h3>Fuentes TMP (<code>Assets/Project/Fonts/</code>)</h3>
+          <ul>
+            <li><code>ArefRuqaaInk/</code>: <code>ArefRuqaaInk-Bold SDF</code>, <code>ArefRuqaaInk-Regular SDF</code> y variantes, <code>Platforms.mat</code></li>
+            <li><code>Lora/</code>: <code>Lora-Italic-VariableFont_wght SDF</code>, <code>Lora-VariableFont_wght SDF</code></li>
+            <li><code>TextGlow.cs</code> en <code>ArefRuqaaInk/</code></li>
+          </ul>
+        </div>
+        <div class="card" data-search="logo ui controles mouse">
+          <h3>Logo y UI (<code>Assets/Project/Logo/</code>, <code>Scenes/Logos Patrocinios/</code>)</h3>
+          <ul>
+            <li>Logos: <code>8Games_LogoChido.jpg</code>, <code>8Games_LogoChido2.png</code>, <code>Light in the dark_LE_auto_custom.jpg</code></li>
+            <li>Iconos de controles: <code>mouse2.png</code>, <code>mouse_click.png</code>, <code>mouse_scroll.png</code>, <code>mouse_shoot.png</code></li>
+            <li>Logos de patrocinios en <code>Assets/Project/Scenes/Logos Patrocinios/</code></li>
+          </ul>
+        </div>
+        <div class="card" data-search="canvas eventsystem ui prefabs">
+          <h3>UI en escena (<code>Assets/Project/Scenes/Canvas/</code>)</h3>
+          <ul>
+            <li><code>Canvas.prefab</code>, <code>EventSystem.prefab</code> y recursos asociados.</li>
+          </ul>
+        </div>
+        <div class="card" data-search="textmesh pro tmp shaders hdrp">
+          <h3>TextMesh Pro (<code>Assets/TextMesh Pro/</code>)</h3>
+          <ul>
+            <li>Recursos, fuentes, shaders y ejemplos. Incluye shaders nuevos de Unity 6: <code>TMP_SDF-HDRP LIT/UNLIT.shadergraph</code>, <code>TMP_SDF-URP</code>, <code>SDFFunctions.hlsl</code>.</li>
+            <li>Scripts de <code>Examples &amp; Extras</code> corregidos para compilar (UVS con <code>Vector4[]</code> y <code>SetUVs</code>).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="animations" data-search="animaciones controllers clips cinematica player enemies npc ui">
+      <h2>Animaciones</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Contenido</th></tr></thead>
+          <tbody>
+            <tr data-search="cinematicas escena1 tutorial lobby">
+              <td class="path">Assets/Project/Animations/Cinematicas/</td>
+              <td><strong>Escena 1:</strong> <code>CN1.anim</code>, <code>CN2.anim</code>, <code>Cinematic.controller</code>, <code>Cinematic1Cam2.controller</code>, <code>CamHouseDevil.controller</code>, <code>PlayerCMHouseDevil.controller</code>, <code>Cinematic1CamHouseDevil.anim</code>, <code>CameraStatic.anim</code>, <code>Look Around.anim</code>, <code>Walking.anim</code>, animaciones de puerta/vallas (<code>DoorParkStay</code>, <code>OpenDoorPark</code>, <code>Fence1Close</code>, <code>Fence2Close</code>…).<br><strong>Lobby:</strong> <code>StartGame.anim</code>, <code>StayCam.anim</code>, <code>Cn1.controller</code>.<br><strong>Tutorial:</strong> <code>PlayerCinematics/PlayerCN1.controller</code>, <code>BallCN1.anim</code>, <code>BallLightCN1.controller</code>, clips de idle/correr/caer.</td>
+            </tr>
+            <tr data-search="player animaciones caminar correr saltar camara">
+              <td class="path">Assets/Project/Animations/Player/</td>
+              <td><code>Player.controller</code>, <code>PlayerNew.controller</code>, <code>Main Camera.controller</code>, <code>BallFloating.controller</code>; clips de caminar/correr/saltar, cámara (bob, jump, run, walk, fall), ataque, escudo, daño y <code>TheEnd.anim</code>.</td>
+            </tr>
+            <tr data-search="enemies enemigos animaciones">
+              <td class="path">Assets/Project/Animations/Enemies/</td>
+              <td><code>Enemy1.controller</code>, <code>DarkSoul.controller</code> y clips de idle, caminar, atacar, curar, saltar, strafe, muerte/agonía.</td>
+            </tr>
+            <tr data-search="npcs">
+              <td class="path">Assets/Project/Animations/NPCs/</td>
+              <td><code>NPC1.controller</code>–<code>NPC5.controller</code>, clips de idle, sentarse, mirar alrededor, ataque.</td>
+            </tr>
+            <tr data-search="ui animaciones muerte fin">
+              <td class="path">Assets/Project/Animations/UI/</td>
+              <td><code>Dead Panel/Dead Screen.anim</code>, <code>Dead Message.controller</code>, <code>Thanks for playing/End.anim</code>, <code>DemoEnd.controller</code>.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="third-party" data-search="terceros third party assets brokenvector polyperfect ipoly3d stickman car">
+      <h2>Assets de terceros</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Archivos aprox.</th><th>Descripción</th></tr></thead>
+          <tbody>
+            <tr><td class="path">Assets/BrokenVector/</td><td>991</td><td>LowPolyDungeon: modelos, materiales, escenas demo y reflection probes.</td></tr>
+            <tr><td class="path">Assets/polyperfect/</td><td>17 017</td><td>Poly Universal Pack: gran biblioteca de modelos/prefabs (incluye el prefab base del jugador y PNJ steampunk).</td></tr>
+            <tr><td class="path">Assets/iPoly3D/</td><td>149</td><td>Server Room (demo de entorno).</td></tr>
+            <tr><td class="path">Assets/Professional-Stickman/</td><td>63</td><td>Personaje stickman y escena demo.</td></tr>
+            <tr><td class="path">Assets/Low-Poly Cartoon Car/</td><td>15</td><td>Coche low-poly y escena demo.</td></tr>
+            <tr><td class="path">Assets/OutdoorsScene/</td><td>2</td><td>Recursos de plantilla HDRP.</td></tr>
+            <tr><td class="path">Assets/Settings/</td><td>17</td><td>Assets HDRP del proyecto (ver configuración).</td></tr>
+            <tr><td class="path">Assets/TutorialInfo/</td><td>13</td><td>Recursos de la plantilla de tutorial de Unity.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="settings" data-search="configuracion hdrp quality graphics settings color space build">
+      <h2>Configuración de render y build</h2>
+      <div class="grid">
+        <div class="card" data-search="hdrp calidad high fidelity balanced performant">
+          <h3>Perfiles de calidad HDRP</h3>
+          <ul>
+            <li><code>Assets/Settings/HDRP High Fidelity.asset</code> (calidad activa, índice 0)</li>
+            <li><code>Assets/Settings/HDRP Balanced.asset</code></li>
+            <li><code>Assets/Settings/HDRP Performant.asset</code></li>
+          </ul>
+          <p class="muted">Cada nivel de calidad referencia su HDRP Asset en <code>ProjectSettings/QualitySettings.asset</code>.</p>
+        </div>
+        <div class="card" data-search="hdrp global render pipeline asset default resources">
+          <h3>Recursos HDRP globales</h3>
+          <ul>
+            <li><code>Assets/Settings/HDRPDefaultResources/HDRenderPipelineAsset.asset</code></li>
+            <li><code>Assets/Settings/HDRPDefaultResources/HDRenderPipelineGlobalSettings.asset</code></li>
+            <li><code>Assets/Settings/HDRPDefaultResources/DefaultSettingsVolumeProfile.asset</code></li>
+            <li><code>Assets/Settings/HDRPDefaultResources/DefaultLookDevProfile.asset</code></li>
+          </ul>
+        </div>
+        <div class="card" data-search="build settings escenas orden">
+          <h3>Build Settings</h3>
+          <ol>
+            <li><code>Lobby</code> (activa)</li>
+            <li><code>Level1</code> (activa)</li>
+            <li><code>LvlTutorial</code> (activa)</li>
+            <li><code>Level2</code> (activa)</li>
+            <li><code>OutdoorsScene</code> (deshabilitada)</li>
+          </ol>
+          <p>Archivo: <code>ProjectSettings/EditorBuildSettings.asset</code></p>
+        </div>
+        <div class="card" data-search="iluminacion lightmaps navmesh occlusion sky fog">
+          <h3>Iluminación y navegación</h3>
+          <ul>
+            <li><strong>Lightmaps:</strong> <code>Level1/Lightmap-0..24</code>, <code>Level2/Lightmap-0..25</code>, <code>Lobby/Lightmap-0..7</code> (<code>_comp_dir.png</code> + <code>_comp_light.exr</code>).</li>
+            <li><strong>NavMesh:</strong> <code>Level2/NavMesh.asset</code>, <code>LvlTutorial/NavMesh-Plane.asset</code>, <code>GameTest/NavMesh-Plane.asset</code>.</li>
+            <li><strong>Occlusion:</strong> <code>OcclusionCullingData.asset</code> en <code>Level1</code>, <code>Level2</code> y <code>Lobby</code>.</li>
+            <li><strong>Sky/Fog:</strong> <code>Sky and Fog Settings.asset</code> en <code>Level2</code> y <code>LvlTutorial</code>.</li>
+          </ul>
+        </div>
+        <div class="card" data-search="project settings unity version color space linear input">
+          <h3>Project Settings relevantes</h3>
+          <ul>
+            <li><code>ProjectSettings/ProjectVersion.txt</code>: <code>6000.3.28f1</code></li>
+            <li><code>ProjectSettings/ProjectSettings.asset</code>: color space Linear, <code>activeInputHandler: 0</code>, producto “Light in the Dark”, compañía “8Games”.</li>
+            <li><code>ProjectSettings/GraphicsSettings.asset</code>: <code>m_CustomRenderPipeline</code> → <code>HDRenderPipelineAsset</code>, <code>m_RenderPipelineGlobalSettingsMap</code> → <code>HDRenderPipelineGlobalSettings</code>.</li>
+            <li><code>ProjectSettings/TagManager.asset</code>, <code>ProjectSettings/InputManager.asset</code>, <code>ProjectSettings/VFXManager.asset</code>, <code>ProjectSettings/QualitySettings.asset</code>.</li>
+          </ul>
+        </div>
+        <div class="card" data-search="post processing profiles bloom sky fog">
+          <h3>Perfiles de post-procesado del proyecto</h3>
+          <ul>
+            <li><code>Prefabs/Post Processing Volumes/POST PROCESSING Profile.asset</code></li>
+            <li><code>Prefabs/Post Processing Volumes/POST PROCESSING Profile 1.asset</code></li>
+            <li><code>Prefabs/Post Processing Volumes/Tutorial.asset</code></li>
+            <li><code>Scenes/Level2/Sky and Fog Settings.asset</code></li>
+            <li><code>Scenes/LvlTutorial/Sky and Fog Settings.asset</code></li>
+            <li><code>Scenes/LvlTutorial_Profiles/Post Processing Volume Profile.asset</code> (antiguo PPv2, sin usar)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="tags-layers" data-search="tags capas layers input controles teclas">
+      <h2>Tags, capas, controles e input</h2>
+      <div class="grid">
+        <div class="card" data-search="tags ground bullet light deadzone platform darksoul enemy patrol points cinematic cam">
+          <h3>Tags</h3>
+          <p><code>Ground</code>, <code>Bullet Light</code>, <code>DeadZone</code>, <code>Platform</code>, <code>DarkSoul</code>, <code>Enemy</code>, <code>Patrol Points</code>, <code>Cinematic Cam</code>, <code>Player</code> (usado por scripts).</p>
+        </div>
+        <div class="card" data-search="capas layers default ground ui bullet platforms post processing">
+          <h3>Capas</h3>
+          <ul>
+            <li>0 Default, 1 TransparentFX, 2 Ignore Raycast, 4 Water, 5 UI</li>
+            <li>3 Ground, 6 Bullet, 7 Platforms, 8 Post Processing, 9 GroundPlatforms</li>
+          </ul>
+        </div>
+        <div class="card" data-search="controles teclado raton wasd shift q escape">
+          <h3>Controles</h3>
+          <ul>
+            <li>Movimiento: <code>Horizontal</code> / <code>Vertical</code> (WASD / flechas)</li>
+            <li>Cámara: <code>Mouse X</code>, <code>Mouse Y</code></li>
+            <li>Salto: <code>Jump</code> (Space)</li>
+            <li>Disparo: <code>Fire1</code></li>
+            <li>Escudo: <code>Q</code> mantenido</li>
+            <li>Correr: <code>Left Shift + W</code></li>
+            <li>Pausa: <code>pause</code> (Escape)</li>
+            <li>Mover objeto: botón derecho + rueda (<code>Mouse ScrollWheel</code>)</li>
+          </ul>
+        </div>
+        <div class="card" data-search="input axes">
+          <h3>Ejes / botones definidos</h3>
+          <p class="muted">Horizontal, Vertical, Fire1, Fire2, Fire3, Jump, Mouse X, Mouse Y, Mouse ScrollWheel, Submit, Cancel, debug (*), pause.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="packages" data-search="paquetes packages manifest unity">
+      <h2>Paquetes</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Paquete</th><th>Versión</th><th>Notas</th></tr></thead>
+          <tbody>
+            <tr><td><code>com.unity.render-pipelines.high-definition</code></td><td>17.3.0</td><td>HDRP para Unity 6000.3.</td></tr>
+            <tr><td><code>com.unity.cinemachine</code></td><td>2.10.7</td><td>Usado en Lobby/escenas.</td></tr>
+            <tr><td><code>com.unity.ugui</code></td><td>2.0.0</td><td>uGUI + TextMesh Pro integrado.</td></tr>
+            <tr><td><code>com.unity.ai.navigation</code></td><td>2.0.16</td><td>NavMesh / IA.</td></tr>
+            <tr><td><code>com.unity.timeline</code></td><td>1.8.13</td><td>Timeline.</td></tr>
+            <tr><td><code>com.unity.probuilder</code></td><td>6.1.4</td><td>Modelado de niveles.</td></tr>
+            <tr><td><code>com.unity.visualscripting</code></td><td>1.9.12</td><td>Visual Scripting.</td></tr>
+            <tr><td><code>com.unity.collab-proxy</code></td><td>2.14.0</td><td>Versionado.</td></tr>
+            <tr><td><code>com.unity.feature.development</code></td><td>1.0.2</td><td>Features de desarrollo.</td></tr>
+            <tr><td><code>com.unity.ai.assistant</code></td><td>2.23.0-pre.2</td><td>Pre-release agregado en migración; puede mostrar aviso de cuenta/red en el log.</td></tr>
+            <tr><td><code>com.unity.ai.inference</code></td><td>2.6.1</td><td>Agregado en migración.</td></tr>
+            <tr><td><code>com.unity.multiplayer.center</code></td><td>1.0.1</td><td>Agregado en migración.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">Manifiesto: <code>Packages/manifest.json</code>; versiones resueltas: <code>Packages/packages-lock.json</code>. Nota: durante la migración se reemplazó <code>com.unity.textmeshpro</code> por TMP integrado en <code>com.unity.ugui 2.0.0</code>.</p>
+    </section>
+
+    <section id="known-issues" data-search="notas problemas deuda tecnica lfs gametest ppv2 particles">
+      <h2>Notas y deuda técnica conocida</h2>
+      <div class="callout warn">
+        <strong class="title">Punteros Git LFS sin descargar (5 archivos)</strong>
+        Todos son <code>LightingData.asset</code>: <code>Assets/OutdoorsScene/LightingData.asset</code>, <code>Assets/Project/Scenes/GameTest/LightingData.asset</code>, <code>Assets/BrokenVector/LowPolyDungeon/Demo Scenes/Dungeon_Demo/LightingData.asset</code>, <code>Assets/BrokenVector/LowPolyDungeon/Demo Scenes/Dungeon_Assets/LightingData.asset</code>, <code>Assets/polyperfect/Poly Universal Pack/- Demo Scenes/08 Fantasy Battlefield/LightingData.asset</code>. Por eso Unity registra “File may be corrupted or was serialized with a newer version”. Las escenas jugables <code>Lobby</code>, <code>Level1</code> y <code>Level2</code> sí tienen su lighting data real.
+      </div>
+      <div class="callout">
+        <strong class="title">Otros puntos detectados</strong>
+        <ul>
+          <li><strong><code>GameTest.unity</code></strong>: 3 referencias a scripts eliminados; escena fuera de Build Settings.</li>
+          <li><strong><code>Scenes/LvlTutorial_Profiles/Post Processing Volume Profile.asset</code></strong>: perfil antiguo de Post Processing Stack v2 con scripts faltantes; no referenciado por ninguna escena/prefab.</li>
+          <li><strong><code>Materials/Particles Light.mat</code></strong>: shader Built-in no compatible con HDRP; no referenciado.</li>
+          <li><strong><code>GameManager.Start()</code></strong>: la condición <code>if(currentScene != "Lobby" || currentScene != "Level1")</code> siempre es verdadera; los pools se crean en todas las escenas.</li>
+          <li><strong>TextMesh Pro <code>Examples &amp; Extras</code></strong>: warnings de APIs obsoletas (<code>enableWordWrapping</code>, <code>enableKerning</code>); compilación corregida para Unity 6.</li>
+          <li><strong>AI Assistant</strong>: aviso de log <code>Account API did not become accessible</code>; no afecta al juego.</li>
+          <li><strong>Idioma/encoding</strong>: algunos comentarios y textos en scripts se muestran con caracteres corruptos por encoding histórico; no afecta a la lógica.</li>
+        </ul>
+      </div>
+      <div class="callout ok">
+        <strong class="title">Cambios de migración ya aplicados</strong>
+        <ul>
+          <li><code>Rigidbody.velocity</code> → <code>Rigidbody.linearVelocity</code> en <code>EnemyTipe1.cs</code> y <code>BulletEvent.cs</code>.</li>
+          <li>Scripts de ejemplos TMP actualizados para <code>uvs0</code> como <code>Vector4[]</code> y <code>Mesh.SetUVs(0, ...)</code>.</li>
+          <li>Transición de cámaras al finalizar/saltar cinemáticas corregida para activar la vista del jugador antes de apagar la cámara cinemática.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="inventory" data-search="inventario directorios archivos project">
+      <h2>Inventario de carpetas</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Carpeta</th><th>Archivos (incl. .meta)</th><th>Contenido principal</th></tr></thead>
+          <tbody>
+            <tr><td class="path">Assets/Project/Animations</td><td>145</td><td>145 archivos entre clips, controllers, scripts de cinemática/UI y metadatos.</td></tr>
+            <tr><td class="path">Assets/Project/Fonts</td><td>23</td><td>Fuentes TMP y material de plataformas.</td></tr>
+            <tr><td class="path">Assets/Project/Logo</td><td>8</td><td>Logos e iconos de controles.</td></tr>
+            <tr><td class="path">Assets/Project/Materials</td><td>7</td><td>5 materiales + 2 physic materials.</td></tr>
+            <tr><td class="path">Assets/Project/Musica</td><td>5</td><td>4 WAV + 1 JPG.</td></tr>
+            <tr><td class="path">Assets/Project/Prefabs</td><td>18</td><td>Enemigos, jugador, mapa, UI y volúmenes.</td></tr>
+            <tr><td class="path">Assets/Project/Scenes</td><td>148</td><td>5 escenas + lightmaps, NavMesh, occlusion, perfiles, Canvas y logos.</td></tr>
+            <tr><td class="path">Assets/Project/Scripts</td><td>29</td><td>Scripts C# principales.</td></tr>
+            <tr><td class="path">Assets/Settings</td><td>17</td><td>Assets HDRP y recursos por defecto.</td></tr>
+            <tr><td class="path">Assets/TextMesh Pro</td><td>336</td><td>Recursos TMP, fuentes, shaders y ejemplos.</td></tr>
+            <tr><td class="path">Assets/BrokenVector</td><td>991</td><td>LowPolyDungeon (demo incluida).</td></tr>
+            <tr><td class="path">Assets/polyperfect</td><td>17 017</td><td>Poly Universal Pack (modelos, prefabs, texturas, demos).</td></tr>
+            <tr><td class="path">Assets/iPoly3D</td><td>149</td><td>Server Room.</td></tr>
+            <tr><td class="path">Assets/Professional-Stickman</td><td>63</td><td>Stickman y demo.</td></tr>
+            <tr><td class="path">Assets/Low-Poly Cartoon Car</td><td>15</td><td>Coche low-poly y demo.</td></tr>
+            <tr><td class="path">Assets/OutdoorsScene</td><td>2</td><td>Recursos de plantilla.</td></tr>
+            <tr><td class="path">Assets/TutorialInfo</td><td>13</td><td>Recursos de plantilla de tutorial.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details>
+        <summary>Rutas clave de ProjectSettings, Packages y docs</summary>
+        <ul>
+          <li><code>ProjectSettings/ProjectVersion.txt</code> — versión del editor.</li>
+          <li><code>ProjectSettings/ProjectSettings.asset</code> — producto, color space, input handler.</li>
+          <li><code>ProjectSettings/GraphicsSettings.asset</code> — pipeline HDRP y global settings.</li>
+          <li><code>ProjectSettings/QualitySettings.asset</code> — 3 niveles HDRP.</li>
+          <li><code>ProjectSettings/TagManager.asset</code> — tags, capas, rendering layers.</li>
+          <li><code>ProjectSettings/InputManager.asset</code> — ejes y botones.</li>
+          <li><code>ProjectSettings/EditorBuildSettings.asset</code> — escenas del build.</li>
+          <li><code>ProjectSettings/HDRPProjectSettings.asset</code> — ajustes del proyecto HDRP.</li>
+          <li><code>Packages/manifest.json</code> / <code>Packages/packages-lock.json</code> — dependencias.</li>
+          <li><code>README.md</code>, <code>LICENSE.md</code>, <code>PROJECT_INDEX.md</code>, <code>PROJECT_INDEX.html</code> — documentación.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="metadata" data-search="metadata json agentes maquina">
+      <h2>Metadatos legibles por máquina</h2>
+      <p class="muted">Bloque JSON embebido para que un agente pueda extraer datos estructurados del proyecto sin parsear el HTML.</p>
+      <details>
+        <summary>Ver JSON de metadatos</summary>
+        <pre id="project-metadata-json">{
+  "project": "Light in the Dark",
+  "company": "8Games",
+  "engine": { "unity": "6000.3.28f1", "renderPipeline": "HDRP", "hdrpVersion": "17.3.0", "colorSpace": "Linear" },
+  "platform": "Windows Standalone",
+  "input": { "handler": "Input Manager (legacy)", "activeInputHandler": 0 },
+  "buildScenes": [
+    { "index": 0, "name": "Lobby", "path": "Assets/Project/Scenes/Lobby.unity", "enabled": true },
+    { "index": 1, "name": "Level1", "path": "Assets/Project/Scenes/Level1.unity", "enabled": true },
+    { "index": 2, "name": "LvlTutorial", "path": "Assets/Project/Scenes/LvlTutorial.unity", "enabled": true },
+    { "index": 3, "name": "Level2", "path": "Assets/Project/Scenes/Level2.unity", "enabled": true }
+  ],
+  "nonBuildScenes": ["Assets/Project/Scenes/GameTest.unity", "Assets/OutdoorsScene.unity"],
+  "qualityLevels": ["High Fidelity", "Balanced", "Performant"],
+  "activeQuality": "High Fidelity",
+  "namespaces": ["LD_GameManager", "Polyperfect.Universal"],
+  "singletons": [
+    { "class": "LD_GameManager.GameManager", "path": "Assets/Project/Scripts/GameManager.cs", "persistent": true },
+    { "class": "MissionsManager", "path": "Assets/Project/Scripts/ScriptsLvl2/MissionsManager.cs", "persistent": true },
+    { "class": "TutorialManager", "path": "Assets/Project/Scripts/ScriptsTutorial/TutorialManager.cs", "persistent": true }
+  ],
+  "gameStates": ["MainMenu", "InGame", "cinematic", "cinematicPause", "Pause", "Settings", "GameOver"],
+  "missionStates": ["eliminateAllEnemies", "noCurrentMission", "endDemo"],
+  "keyScripts": {
+    "gameManager": "Assets/Project/Scripts/GameManager.cs",
+    "playerMovement": "Assets/Project/Scripts/PlayerScripts/PlayerMovement.cs",
+    "playerShooting": "Assets/Project/Scripts/PlayerScripts/BulletEvent.cs",
+    "enemyAI": "Assets/Project/Scripts/EnemyScripts/EnemyTipe1.cs",
+    "level1CinematicEnd": "Assets/Project/Animations/Cinematicas/Escena 1/CamCin2.cs",
+    "level1Skip": "Assets/Project/Animations/Cinematicas/Escena 1/SkipScene1.cs",
+    "tutorialCinematicEnd": "Assets/Project/Scripts/ScriptsTutorial/CN1EndEvent.cs",
+    "tutorialSkip": "Assets/Project/Animations/Cinematicas/Escena Tutorial/SkipCinematicTutorial.cs"
+  },
+  "cameraInvariant": "Al terminar/saltar una cinemática, llamar a PlayerMovement.EnableMesh() antes de desactivar las cámaras cinemáticas.",
+  "tags": ["Ground", "Bullet Light", "DeadZone", "Platform", "DarkSoul", "Enemy", "Patrol Points", "Cinematic Cam", "Player"],
+  "knownIssues": [
+    "5 LightingData.asset son punteros Git LFS sin descargar (OutdoorsScene, GameTest, 2x BrokenVector demo, polyperfect demo)",
+    "GameTest.unity referencia 3 scripts eliminados y no está en Build Settings",
+    "LvlTutorial_Profiles/Post Processing Volume Profile.asset es un perfil PPv2 sin referencias",
+    "Materials/Particles Light.mat usa shader Built-in y no está referenciado",
+    "GameManager.Start() usa condición OR siempre verdadera para crear pools",
+    "com.unity.ai.assistant (pre-release) puede mostrar aviso de cuenta/red en logs"
+  ],
+  "docs": ["README.md", "PROJECT_INDEX.md", "PROJECT_INDEX.html"]
+}</pre>
+      </details>
+    </section>
+
+    <footer>
+      Generado el 2026-12-15 · Índice técnico de Light in the Dark · Unity 6000.3.28f1 + HDRP 17.3.0 · Archivo: <code>PROJECT_INDEX.html</code> (autocontenido, sin dependencias externas).
+    </footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  var input = document.getElementById('search');
+  var count = document.getElementById('search-count');
+  var selectors = 'section[data-search], tr[data-search], .card[data-search]';
+  var items = Array.prototype.slice.call(document.querySelectorAll(selectors));
+  var sections = Array.prototype.slice.call(document.querySelectorAll('main section'));
+  var totalSections = sections.length;
+
+  function normalize(s) {
+    return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function applyFilter() {
+    var q = normalize(input.value.trim());
+    if (!q) {
+      sections.forEach(function (s) { s.classList.remove('hidden-by-search'); });
+      items.forEach(function (el) { el.classList.remove('hidden-by-search'); });
+      count.textContent = '';
+      return;
+    }
+
+    var tokens = q.split(/\s+/).filter(Boolean);
+    var visibleSections = 0;
+
+    sections.forEach(function (sec) {
+      var hasMatch = false;
+      var textAll = normalize(sec.textContent);
+
+      // If the section itself matches, show it fully.
+      var sectionMatch = tokens.every(function (t) { return textAll.indexOf(t) !== -1; });
+      var childItems = Array.prototype.slice.call(sec.querySelectorAll('tr[data-search], .card[data-search], tbody tr, .callout, li'));
+      var relevantItems = Array.prototype.slice.call(sec.querySelectorAll('tr[data-search], .card[data-search]'));
+
+      if (relevantItems.length) {
+        relevantItems.forEach(function (el) {
+          var txt = normalize(el.textContent + ' ' + (el.getAttribute('data-search') || ''));
+          var ok = tokens.every(function (t) { return txt.indexOf(t) !== -1; });
+          el.classList.toggle('hidden-by-search', !ok);
+          if (ok) hasMatch = true;
+        });
+        if (sectionMatch && !hasMatch) {
+          relevantItems.forEach(function (el) { el.classList.remove('hidden-by-search'); });
+          hasMatch = true;
+        }
+      } else {
+        hasMatch = sectionMatch;
+      }
+
+      sec.classList.toggle('hidden-by-search', !hasMatch);
+      if (hasMatch) visibleSections++;
+    });
+
+    count.textContent = visibleSections + ' / ' + totalSections + ' secciones';
+  }
+
+  input.addEventListener('input', applyFilter);
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; applyFilter(); input.blur(); }
+  });
+})();
+</script>
+</body>
+</html>
